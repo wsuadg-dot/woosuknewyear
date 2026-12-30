@@ -54,9 +54,31 @@ h1,h2{letter-spacing:-.065em;line-height:1.16}h1{font-size:clamp(27px,2.6vw,44px
 .lanternControls,.flowControl{position:absolute;z-index:6;right:clamp(16px,4.5vw,78px);bottom:24px;padding:8px 12px;border:1px solid #d7bc805e;border-radius:24px;background:#17382eea;color:#fff0d1;font-size:13px}
 .lanternControls button,.flowControl{border:1px solid #c5ae7a;color:#fff0d1;background:#234738;border-radius:50%;width:25px;height:25px;padding:0}
 .lanternControls button:disabled{opacity:.4}.flowControl{bottom:72px;border-radius:20px;width:auto;height:auto;padding:7px 12px}
-.wishFlow{z-index:4;overflow:hidden}.flowWish{position:absolute;left:0;white-space:nowrap;max-width:80vw;overflow:hidden;text-overflow:ellipsis;padding:8px 16px;border-radius:24px;background:#fff1cde8;color:#573e21;border:1px solid #d8ab61;box-shadow:0 3px 15px #23362250;font-size:clamp(14px,1.3vw,20px);font-weight:700;animation:flowLeft var(--duration,20s) linear var(--start,0s) infinite}
-.wishFlow.paused .flowWish{animation-play-state:paused}
-@keyframes flowLeft{from{transform:translateX(105vw)}to{transform:translateX(-105%)}}
+
+[inert]{visibility:hidden}
+.wishFlow:not([hidden]){position:fixed;z-index:20;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:2vh;padding:4vh 4vw 3vh;pointer-events:auto;text-align:center;color:#fff5db;background:radial-gradient(ellipse at 50% 45%,#103b36aa,#041929ef 85%);overflow:auto;animation:dawn 1.4s both;isolation:isolate}
+@keyframes dawn{from{opacity:0}to{opacity:1}}
+.wishFlow header{color:#ffd891;font-size:clamp(12px,1vw,18px);letter-spacing:.18em}
+.wishFlow h2{font:700 clamp(30px,min(4vw,6vh),72px)/1.2 Pretendard;color:#fff6df;letter-spacing:-.055em;margin:1vh 0;text-shadow:0 0 28px #fbb04c88}
+#sky{position:absolute;inset:0;overflow:hidden;z-index:-1}
+#sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe2a0;box-shadow:0 0 7px 1px #ffbd55;animation:glint 3s infinite alternate}
+@keyframes glint{from{opacity:.1}to{opacity:.95;transform:translateY(-18px)}}
+#sky b{position:absolute;width:1.4px;height:clamp(36px,6vw,110px);transform-origin:top;background:linear-gradient(transparent 48%,#ffcf79aa 96%,white);animation:bloom 6s infinite both}
+@keyframes bloom{0%{transform:rotate(var(--r)) scaleY(.02);opacity:0}8%{opacity:1}32%,100%{transform:rotate(var(--r)) scaleY(var(--s));opacity:0}}
+#notes{display:grid;gap:1.5vh 2vw;align-content:center;justify-content:center;min-height:0}
+#notes article{min-height:0;min-width:0;display:grid;justify-items:center;align-content:center;gap:.7vh;padding:0 1vw;line-height:1.45;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 2px 5px #001814,0 0 16px #001814;font-weight:700;animation:rise .95s both}
+#notes svg{width:min(5vh,44px);height:min(7vh,68px);filter:drop-shadow(0 0 10px #ffb92c);animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{to{transform:translateY(-5px) rotate(5deg)}}
+@keyframes rise{from{transform:translateY(28px);opacity:0}}
+.wishFlow footer{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;font-size:14px;color:#ffdfa2}
+.wishFlow button{border:1px solid #ffdd9c70;color:#fff4d5;background:#062427b0;padding:9px 15px;border-radius:24px;font-weight:700}
+.wishFlow button:last-child{background:#f7d392;color:#12352d}
+#backShow{position:absolute;z-index:9;top:14px;left:12px;padding:10px;background:#163a32;color:#ffdf98;border:1px solid #fbd495;border-radius:24px}
+@media(max-width:600px){.wishFlow h2{font-size:26px}.wishFlow footer{font-size:12px;gap:5px}.wishFlow button{padding:8px 10px}}
+.wishFlow.paused article{animation:none!important}.wishFlow.paused *{animation-play-state:paused!important}
+
+
+
 dialog{width:min(440px,calc(100% - 32px));border:1px solid #d9c89f;border-radius:20px;padding:24px;background:#f5f1e8;color:#17382e;box-shadow:0 20px 60px #102a2160}
 dialog::backdrop{background:#11291fb0;backdrop-filter:blur(4px)}.dialogHead{justify-content:space-between}.dialogHead .eyebrow{color:#557363}
 #closeDialog{border:1px solid #a9b6a7;border-radius:50%;background:transparent;width:32px;height:32px;font-size:20px;color:#17382e}
@@ -69,7 +91,7 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
   .heroCopy{left:12px;bottom:16px;width:210px;max-width:57%;padding:10px 12px}.heroCopy h1{font-size:23px}.heroCopy p{font-size:12px}.gold{padding:8px 12px;font-size:13px}
   .lanternControls{right:12px;bottom:16px;font-size:11px;padding:6px 8px;gap:5px}.hangingWish{width:64px}.hangingWish svg{width:30px;height:45px}.hangingText{font-size:10px}.flowControl{right:12px;bottom:57px}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.wishFlow:not([hidden]){display:flex;align-content:flex-start;flex-wrap:wrap;gap:6px;padding:22vh 12px 0}.flowWish{position:static;max-width:90%;animation:none!important}.flowControl{display:none!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .phone{display:none}
 @media(min-width:761px){
 .heroCopy{width:445px;padding-right:166px}
@@ -98,7 +120,12 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
 
     </aside>
     <div id="treeWishes" aria-label="나무에 걸린 소원"></div>
-    <div id="wishFlow" class="wishFlow" aria-label="새해에 흐르는 소원" hidden></div>
+    <div id="wishFlow" class="wishFlow" hidden>
+      <div id="sky" aria-hidden="true"></div>
+      <header>✦　2027　·　우석대학교　✦<h2>새해 복 많이 받으세요</h2></header>
+      <div id="notes"></div>
+      <footer><span id="total"></span><button id="prevShow" aria-label="이전 소원">‹</button><button id="pauseShow">일시정지</button><button id="nextShow" aria-label="다음 소원">›</button><button id="exitShow">나무 보기</button></footer>
+    </div><button id="backShow" hidden>소원 모아보기</button>
     <section class="heroCopy">
       <div class="eyebrow"><b></b> NEW YEAR WISH TREE</div>
       <h1>우석대학교<br><span style="font-size:min(.84em,32px,5.4vw);white-space:nowrap">2027년 새해 소원</span></h1>
@@ -110,7 +137,7 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
       <button id="lanternPrev" aria-label="이전 소원 등" hidden>←</button>
       <button id="lanternNext" aria-label="다음 소원 등" hidden>→</button>
     </div>
-    <button class="flowControl" id="flowControl" hidden>소원 흐름 멈추기</button>
+
   </main>
   <dialog id="wishDialog">
     <form id="wishForm">
@@ -145,7 +172,7 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
   const valid=items=>Array.isArray(items)?items.filter(w=>w && typeof w.text==='string' && categories.includes(w.category)):[];
   let wishes=[],page=0,shared=false,layoutKey='',paused=false,newYear=false,flowKey='',batch=0;
   const storageKey='woosuk-wishes-v2';
-  try{localStorage.removeItem('woosuk-wishes');wishes=valid(JSON.parse(localStorage.getItem(storageKey)||'[]'));}catch(_){}
+  try{wishes=valid(JSON.parse(localStorage.getItem(storageKey)||'[]'));}catch(_){}
   const pageSize=()=>innerWidth<=760?6:15;
   const lastPage=()=>Math.max(0,Math.ceil(wishes.length/pageSize())-1);
   function shuffle(items){
@@ -195,26 +222,87 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
   }
   $('lanternPrev').onclick=()=>{page=Math.max(0,page-1);renderLanterns();};
   $('lanternNext').onclick=()=>{page=Math.min(lastPage(),page+1);renderLanterns();};
-  function renderFlow(){
-    flow.replaceChildren();flowKey='';
-    flow.hidden=!(newYear) || !wishes.length;
-    $('flowControl').hidden=flow.hidden || reduced;
-    if(flow.hidden)return;
-    const list=shuffle(wishes);
-    const start=(batch*12)%list.length;
-    const rotated=[...list.slice(start),...list.slice(0,start)].slice(0,12);
-    rotated.forEach((w,i)=>{
-      const el=document.createElement('span');el.className='flowWish';el.textContent=w.text;
-      el.style.top=(20+(i%6)*9+(i>=6?2:0))+'%';
-      el.style.setProperty('--duration',(18+(i%4)*3)+'s');
-      el.style.setProperty('--start',(-i*2.6)+'s');flow.append(el);
+
+  let treeMode=false,capacity=1,turn;
+  function sparkle(){
+    if($('sky').childElementCount)return;
+    for(let i=0;i<180;i++){
+      const dot=document.createElement('i');
+      dot.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-delay:-'+Math.random()*6+'s';
+      $('sky').append(dot);
+    }
+    [[16,14,1.38],[83,16,1.5],[7,64,2.5],[91,71,3.5]].forEach(([x,y,t])=>{
+      for(let j=0;j<42;j++){
+        let ray=document.createElement('b');
+        ray.style.cssText='left:'+x+'%;top:'+y+'%;--r:'+j*360/42+'deg;--s:'+(j%2?.8:1.38)+';animation-delay:'+t+'s';
+        $('sky').append(ray);
+      }
     });
-    flow.classList.toggle('paused',paused);
   }
-  $('flowControl').onclick=()=>{
-    paused=!paused;flow.classList.toggle('paused',paused);
-    $('flowControl').textContent=paused?'소원 흐름 재생':'소원 흐름 멈추기';
+  function renderFlow(){
+    clearTimeout(turn);
+    flow.hidden=!newYear||treeMode;
+    $('backShow').hidden=!newYear||!treeMode;
+    for(const el of document.querySelectorAll('.statusPanel,.heroCopy,.lanternControls,#treeWishes'))el.inert=!flow.hidden;
+    if(flow.hidden)return;
+    sparkle();
+    const box=$('notes'),w=box.clientWidth,h=box.clientHeight;
+    const cols=Math.max(1,Math.min(4,Math.floor(w/295))),rows=Math.max(1,Math.min(4,Math.floor(h/(wishes.some(v=>v.text.length>45)?205:155))));
+    capacity=cols*rows;
+    const pages=Math.max(1,Math.ceil(wishes.length/capacity));
+    batch=(batch+pages)%pages;
+    const list=wishes.slice(batch*capacity,(batch+1)*capacity);
+    if(!list.length)list.push({text:'올해의 첫 소원을 나무에 걸어 보세요'});
+    box.replaceChildren();
+    const count=Math.min(cols,Math.max(Math.ceil(list.length/rows),Math.ceil(Math.sqrt(list.length*cols/rows))),list.length);
+    box.style.gridTemplateColumns='repeat('+count+',minmax(0,1fr))';
+    box.style.gridTemplateRows='repeat('+Math.ceil(list.length/count)+',minmax(0,1fr))';
+    list.forEach((wish,i)=>{
+      const item=document.createElement('article'),label=document.createElement('span');
+      item.innerHTML=art.replaceAll('__ID__','show'+i);
+      label.textContent=wish.text;item.append(label);box.append(item);
+      item.style.animationDelay=(paused? -2:i*.065)+'s';
+      let size=Math.min(32,Math.max(18,Math.floor(item.clientWidth/14)));
+      item.style.fontSize=size+'px';
+      while(item.scrollHeight>item.clientHeight && size>12)item.style.fontSize=--size+'px';
+    });
+    $('total').textContent='소원 '+wishes.length+'개'+(pages>1?'　'+(batch+1)+' / '+pages:'');
+    $('prevShow').hidden=$('nextShow').hidden=pages===1;
+    flow.classList.toggle('paused',paused);
+    $('pauseShow').textContent=paused?'다시 재생':'일시정지';
+    if(!paused&&pages>1)turn=setTimeout(()=>{batch++;renderFlow()},18000);
+  }
+  $('exitShow').onclick=()=>{treeMode=true;renderFlow()};
+  $('backShow').onclick=()=>{treeMode=false;renderFlow()};
+  $('nextShow').onclick=()=>{batch++;renderFlow()};
+  $('prevShow').onclick=()=>{batch--;renderFlow()};
+  $('pauseShow').onclick=()=>{
+    paused=!paused;clearTimeout(turn);flow.classList.toggle('paused',paused);
+    $('pauseShow').textContent=paused?'다시 재생':'일시정지';
+    if(!paused&&wishes.length>capacity)turn=setTimeout(()=>{batch++;renderFlow()},18000);
   };
+  addEventListener('resize',()=>{if(newYear)renderFlow()});
+  document.addEventListener('visibilitychange',clock);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -223,8 +311,8 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
   function refresh(){renderLanterns();renderFlow();}
   function clock(){
     const kst=new Date(Date.now()+9*3600000),year=kst.getUTCFullYear();
-    const jan1=kst.getUTCMonth()===0 && kst.getUTCDate()===1;
-    if(jan1!==newYear){newYear=jan1;renderFlow();}
+    const jan1=year===2027 && kst.getUTCMonth()===0 && kst.getUTCDate()===1;
+    if(jan1!==newYear){treeMode=dialog.open;newYear=jan1;renderFlow();}
 
     if(jan1){
       $('timerLabel').textContent='새해 첫날';$('countdown').textContent='새해가 밝았어요';return;
@@ -236,10 +324,10 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
     $('countdown').textContent=days+'일 '+pad(hours)+':'+pad(Math.floor(seconds%3600/60))+':'+pad(seconds%60);
     $('timerLabel').textContent='새해까지 남은 시간';
   }
-  setInterval(clock,1000);
-  setInterval(()=>{
-    if((newYear) && !paused && wishes.length>12){batch++;renderFlow();}
-  },35000);
+  setInterval(clock,1000); if(location.hash==='#wish')treeMode=true;
+
+
+
   async function getShared(){
     const r=await fetch('/api/wishes',{cache:'no-store',signal:AbortSignal.timeout(5000)});
     if(!r.ok)throw new Error('연결 실패');
@@ -413,7 +501,7 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
     }
     if(!reduced)requestAnimationFrame(drawWeather);
   }
-  addEventListener('resize',()=>{layoutKey='';positionLanterns();if(reduced)requestAnimationFrame(drawWeather);});
+  addEventListener('resize',()=>{layoutKey='';renderLanterns();if(reduced)requestAnimationFrame(drawWeather);});
 
   clock();refresh();weatherDisplay();requestAnimationFrame(drawWeather);
 })();
