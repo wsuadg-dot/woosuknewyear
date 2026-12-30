@@ -23,7 +23,7 @@ button,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,s
 .atmosphere[data-weather=fog]{background:linear-gradient(180deg,#d7e4e480,#d7e4e4a0 45%,#d7e4e430)}
 .atmosphere.night{box-shadow:inset 0 0 140px #122d4b65;background-color:#172d4b70}
 #weatherFx{z-index:2}.shade{z-index:2;background:linear-gradient(180deg,#17382e22,transparent 22%,transparent 65%,#122c2390)}
-.top{position:absolute;z-index:8;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(16px,4.5vw,78px);background:linear-gradient(110deg,#f8f3e8ee,#f8f3e8bd);border-bottom:1px solid #ffffff50}
+.top{position:absolute;z-index:8;top:0;left:0;right:0;display:flex;align-items:center;justify-content:flex-end;padding:12px clamp(16px,4.5vw,78px);pointer-events:none}.top button{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.055em;line-height:1.1}
 .brand svg{width:42px;height:42px}.brand small{display:block;font-size:11px;letter-spacing:.03em;color:#597166;margin-top:4px;font-weight:400}
 .outline,.gold,.primary{border-radius:999px;padding:11px 19px;font-weight:700;transition:transform .2s,box-shadow .2s}
@@ -88,10 +88,6 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
     <canvas id="weatherFx" aria-hidden="true"></canvas>
     <div class="shade" aria-hidden="true"></div>
     <header class="top">
-      <div class="brand">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#174b3b"/><path d="M8 26h24M12 23a8 8 0 0 1 16 0M20 8v5m-10 1 4 4m16-4-4 4" fill="none" stroke="#f9dc9b" stroke-width="2" stroke-linecap="round"/></svg>
-        <span>우석대학교 <small>새해 소원</small></span>
-      </div>
       <button class="outline" id="writeTop">소원 남기기 ↗</button>
     </header>
     <aside class="statusPanel" aria-label="새해와 날씨 정보">
