@@ -100,6 +100,8 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
 }
 
 
+.landscape canvas{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+@media(max-width:760px){.landscape canvas{object-position:40% center}}
 </style>
 <!-- Pretendard: SIL OFL, https://github.com/orioncactus/pretendard/blob/main/LICENSE -->
 </head>
@@ -441,18 +443,100 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function weatherDisplay(){
     const kind=mode==='auto'?weather.kind:mode;
     $('atmosphere').dataset.weather=kind;
-    $('atmosphere').classList.toggle('night',mode==='auto' && !weather.day);
+    light();
     const [icon,name]=weatherNames[mode==='auto'?weather.kind:mode];
     $('weatherIcon').textContent=icon;
     $('weatherText').textContent=mode!=='auto'?name+' 효과 체험':
       weather.kind==='none'?name:'삼례읍 '+name+' · '+Math.round(weather.temp)+'°C';
     if(reduced)requestAnimationFrame(drawWeather);
   }
+  let rise=460,setSun=1050,wind=2,lightKey='',nightLevel=0;
+  const landscape=document.querySelector('.landscape');
+  const makeLayer=()=>{const el=document.createElement('canvas');el.width=1672;el.height=941;return el};
+  const lit=makeLayer(),branches=makeLayer(),sceneArt=makeLayer();
+  landscape.append(sceneArt);
+  const artCtx=sceneArt.getContext('2d'),branchCtx=branches.getContext('2d');
+  let source,mask,lightMode='';
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  function light(){
+    if(!source)return;
+    const now=new Date(Date.now()+32400000),m=now.getUTCHours()*60+now.getUTCMinutes();
+    const dawn=lightMode==='am'?1:lightMode?0:Math.min(clamp((m-rise+55)/60),clamp((rise+180-m)/135));
+    const dusk=lightMode==='pm'?1:lightMode?0:Math.min(clamp((m-setSun+140)/115),clamp((setSun+55-m)/60));
+    const night=lightMode==='night'?1:lightMode?0:Math.max(clamp((rise+12-m)/62),clamp((m-setSun+8)/62));
+    nightLevel=night;
+    const key=[dawn,dusk,night,weather.kind].join('/');
+    if(key===lightKey)return;
+    lightKey=key;
+    const c=lit.getContext('2d'),frame=c.createImageData(1672,941),dst=frame.data;
+    const clear=['none','clear'].includes(weather.kind),sun=clear?1:.58;
+    for(let y=0,i=0;y<941;y++){
+      const v=y/941;
+      for(let x=0;x<1672;x++,i+=4){
+        let r=source[i],g=source[i+1],b=source[i+2],u=x/1672;
+        const sky=clamp((.49-v)*6)*clamp((b-g+9)/26)*clamp((b-125)/65);
+        const horizon=clamp(v*3.3);
+        const a=dawn*sun,e=dusk*sun;
+        const gold=clamp(1-u*1.65)*clamp(1-v*1.35);
+        r+=a*(24+gold*52)+e*(32+gold*22);
+        g+=a*(6+gold*14)-e*(g*.26);
+        b-=a*b*.16+e*b*.37;
+        const t=sky*e;
+        r+=t*(154+115*horizon-r);g+=t*(76+85*horizon-g);b+=t*(133-52*horizon-b);
+        r+=night*(r*.16+3+sky*6-r);
+        g+=night*(g*.23+10+sky*(horizon*15)-g);
+        b+=night*(b*.35+22+sky*(horizon*25-34)-b);
+        if(v>.24&&v<.59&&u>.25&&u<.87&&source[i]>221&&source[i+1]>130&&source[i]>source[i+2]+34){const lamp=night*clamp((source[i]-221)/24);r+=(255-r)*lamp;g+=(source[i+1]*.9-g)*lamp;b+=(source[i+2]*.63-b)*lamp;} dst[i]=r;dst[i+1]=g;dst[i+2]=b;dst[i+3]=255;
+      }
+    }
+    c.putImageData(frame,0,0);
+    function glow(x,y,r,col){
+      const gr=c.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col);gr.addColorStop(1,'rgba(255,180,85,0)');
+      c.fillStyle=gr;c.fillRect(x-r,y-r,r*2,r*2);
+    }
+    c.save();c.globalCompositeOperation='screen';c.globalAlpha=(dawn*.65+dusk*.78)*sun*(1-night);
+    glow(85,200,690,'#ffae48');c.restore();
+    if(night>0&&clear){
+      c.save();c.globalAlpha=night;
+      for(const p of particles){
+        const x=Math.floor(p.x*1672),y=Math.floor(p.y*343),i=(y*1672+x)*4;
+        if(source[i+2]<source[i+1]+14||source[i+2]<155)continue;
+        c.fillStyle='rgba(255,246,210,'+(.34+p.s*.63)+')';c.beginPath();c.arc(x,y,.7+p.s*1.8,0,7);c.fill();
+      }
+      const moon=c.createRadialGradient(350,137,0,350,137,130);
+      moon.addColorStop(0,'#fffee4');moon.addColorStop(.21,'#fff6ce');moon.addColorStop(.22,'#fff5cc55');moon.addColorStop(1,'#acd9ff00');c.fillStyle=moon;c.fillRect(215,2,270,270);c.restore();
+    }
+    c.save();c.globalAlpha=clamp(night+dusk*.84+dawn*.32);c.globalCompositeOperation='screen';
+    for(const [x,y] of [[238,114],[301,125],[332,111],[406,136],[483,141],[221,163],[275,185],[406,189],[458,170],[332,161],[175,181],[506,171]]){
+      glow(x*2.787,y*2.767,56,'#ff941a88');
+    }
+    c.restore();
+    branchCtx.clearRect(0,0,1672,941);branchCtx.drawImage(lit,0,0);
+    branchCtx.globalCompositeOperation='destination-in';branchCtx.drawImage(mask,0,0);branchCtx.globalCompositeOperation='source-over';
+    artCtx.drawImage(lit,0,0);
+    if(reduced)requestAnimationFrame(drawWeather);
+  }
+  function breeze(sec,layer,target){
+    const strength=reduced?0:Math.min(1.65,.54+wind*.19);
+    const wave=(Math.sin(sec*1.38)+.42*Math.sin(sec*2.57)+.25*Math.sin(sec*.53))*strength;
+    for(let y=0;y<590;y+=5){
+      const f=1-y/590;
+      const shift=f*(wave*6.8+strength*2.6*Math.sin(sec*2.2+y*.024));
+      target.drawImage(layer,286,y,1300,5,286+shift,y,1300,5);
+    }
+  }
+  setInterval(light,30000);
+  document.addEventListener('visibilitychange',light);
+
+
   async function loadWeather(){
     try{ const lastKind=weather.kind,start=weather.start;
-      const url='https://api.open-meteo.com/v1/forecast?latitude=35.913&longitude=127.066&current=temperature_2m,weather_code,is_day&timezone=Asia%2FSeoul';
+      const url='https://api.open-meteo.com/v1/forecast?latitude=35.913&longitude=127.066&current=temperature_2m,weather_code,is_day,wind_speed_10m&wind_speed_unit=ms&daily=sunrise,sunset&forecast_days=1&timezone=Asia%2FSeoul';
       const r=await fetch(url,{signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error('날씨 연결 실패');
-      const {current}=await r.json();
+      const {current,daily}=await r.json();
+      const minutes=v=>Number(v.slice(11,13))*60+Number(v.slice(14,16));
+      if(daily?.sunrise?.[0]&&daily?.sunset?.[0]){rise=minutes(daily.sunrise[0]);setSun=minutes(daily.sunset[0]);}
+      wind=current?.wind_speed_10m??2;
       if(!current || !Number.isFinite(current.weather_code) || !Number.isFinite(current.temperature_2m))throw new Error('응답 오류');
       weather={kind:kindFor(current.weather_code),day:!!current.is_day,temp:current.temperature_2m}; weather.start=weather.kind===lastKind?start:performance.now();
     }catch(_){weather={kind:'none',day:true};}
@@ -476,7 +560,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     c.clearRect(0,0,1672,941);
     c.beginPath();
     for(const [x,y] of [[118,188],[141,117],[183,117],[177,71],[214,79],[225,49],[275,63],[352,7],[375,43],[430,21],[421,70],[489,53],[470,106],[533,87],[519,131],[555,158],[472,197],[390,183],[340,160],[238,204]])c.lineTo(x*2.787,y*2.767);
-    c.closePath();c.clip();
+    c.closePath();
+    source=pixels;mask=makeLayer();
+    const mc=mask.getContext('2d');
+    c.fillStyle='white';c.fill();mc.filter='blur(14px)';mc.drawImage(cap,0,0);
+    c.clearRect(0,0,1672,941);c.clip();light();
     function green(i){return pixels[i+1]>pixels[i]*.96 && pixels[i+1]>pixels[i+2]*1.19 && pixels[i+1]>47}
     for(let y=25;y<555;y+=2)for(let x=330;x<1540;x+=2){
       const i=4*(1672*y+x);
@@ -492,14 +580,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     ctx.save();ctx.translate(ox,oy);ctx.scale(s,s);
     const age=reduced?60:(performance.now()-weather.start)/1000;
     if(kind==='snow'){
-      ctx.globalAlpha=Math.min(.97,.22+age/55);ctx.drawImage(cap,0,0);
+      ctx.globalAlpha=Math.min(.97,.22+age/55);ctx.globalAlpha*=1-nightLevel*.46;breeze(sec,cap,ctx);
     }else{
       ctx.beginPath();ctx.rect(0,660,1672,281);ctx.moveTo(1586,765);ctx.ellipse(880,765,706,116,0,0,Math.PI*2);ctx.clip('evenodd');
       ctx.globalAlpha=Math.min(1,.38+age/14);
       const g=ctx.createLinearGradient(0,660,0,941);
       g.addColorStop(0,'#112b4290');g.addColorStop(.62,'#94bed673');g.addColorStop(1,'#102d48bc');
       ctx.fillStyle=g;ctx.fillRect(0,660,1672,281);
-      ctx.save();ctx.translate(0,1280);ctx.scale(1,-.83);ctx.globalAlpha*=.23;
+      ctx.save();ctx.translate(0,1280);ctx.scale(1,-.83);ctx.globalAlpha*=.23*(1-nightLevel*.85);
       if(pine.naturalWidth)ctx.drawImage(pine,0,0);ctx.restore();
       for(const p of particles){
         const x=p.x*1672,y=662+p.y*279,u=(sec*(1+p.s)+p.y*39)%1;
@@ -521,6 +609,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     }
     ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
     const kind=mode==='auto'?weather.kind:mode,sec=reduced?0:t/1000;
+    if(source){
+      artCtx.drawImage(lit,270,0,1340,600,270,0,1340,600);
+      breeze(sec,branches,artCtx);
+      $('atmosphere').style.opacity=1-nightLevel*.74;
+    }
     if(kind==='rain' || kind==='snow'){surface(kind,w,h,sec);
       particles.forEach(p=>{
         const speed=kind==='rain'?.45+p.s*.5:.035+p.s*.065;
@@ -544,7 +637,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
         ctx.save();ctx.translate(x,y);ctx.scale(1,.20);ctx.translate(-x,-y);
         ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore();
       }
-    }else if(kind==='clear'){
+    }else if(kind==='clear' && nightLevel<.25){
       const g=ctx.createRadialGradient(0,0,0,0,0,Math.min(w,h)*.55);
       g.addColorStop(0,'rgba(255,235,173,.20)');g.addColorStop(1,'rgba(255,235,173,0)');
       ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
