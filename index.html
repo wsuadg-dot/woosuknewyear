@@ -70,6 +70,13 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
   .lanternControls{right:12px;bottom:16px;font-size:11px;padding:6px 8px;gap:5px}.hangingWish{width:64px}.hangingWish svg{width:30px;height:45px}.hangingText{font-size:10px}.flowControl{right:12px;bottom:57px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.wishFlow:not([hidden]){display:flex;align-content:flex-start;flex-wrap:wrap;gap:6px;padding:22vh 12px 0}.flowWish{position:static;max-width:90%;animation:none!important}.flowControl{display:none!important}}
+.phone{display:none}
+@media(min-width:761px){
+.heroCopy{width:445px;padding-right:166px}
+.phone{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:grid;gap:6px;text-align:center;color:#ffe6ad;font-size:13px;text-decoration:none}
+.phone img{width:135px;border-radius:9px;image-rendering:pixelated}
+}
+
 
 </style>
 <!-- Pretendard: SIL OFL, https://github.com/orioncactus/pretendard/blob/main/LICENSE -->
@@ -90,12 +97,12 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
     <aside class="statusPanel" aria-label="새해와 날씨 정보">
       <div class="panelLabel"><span class="dot"></span><span id="timerLabel">새해까지 남은 시간</span></div>
       <div class="countdown" id="countdown" role="timer">--일 --:--:--</div>
-      <div class="weatherRow"><span id="weatherIcon" aria-hidden="true">◌</span><span id="weatherText">삼례읍 날씨 확인 중</span></div>
-      <label class="modeLabel">효과 <select id="weatherMode" aria-label="날씨 효과 선택">
-        <option value="auto">자동</option><option value="clear">맑음 체험</option><option value="cloud">흐림 체험</option><option value="rain">비 체험</option><option value="snow">눈 체험</option><option value="fog">안개 체험</option>
-      </select></label>
-      <button class="previewButton" id="flowPreview">새해 흐름 미리보기</button>
-      <a class="credit" href="https://open-meteo.com/" target="_blank" rel="noreferrer">날씨 Open-Meteo</a>
+      <div class="weatherRow"><a href="https://open-meteo.com/" aria-label="날씨 출처 Open-Meteo" title="Open-Meteo" style="text-decoration:none"><span id="weatherIcon" aria-hidden="true">◌</span></a><span id="weatherText">삼례읍 날씨 확인 중</span></div>
+
+
+
+
+
     </aside>
     <div id="treeWishes" aria-label="나무에 걸린 소원"></div>
     <div id="wishFlow" class="wishFlow" aria-label="새해에 흐르는 소원" hidden></div>
@@ -103,7 +110,7 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
       <div class="eyebrow"><b></b> NEW YEAR WISH TREE</div>
       <h1>우석대학교<br>새해 소원</h1>
       <p>새해의 첫 햇살 아래, 우리의 소원을 걸어요.</p>
-      <button class="gold" id="writeHero">소원 걸기 ↗</button>
+      <button class="gold" id="writeHero">소원 걸기 ↗</button><a class="phone" href="https://wsuadg-dot.github.io/woosuknewyear/#wish"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAADW0lEQVR4nO1cbW6kMAy1CdL+BKkH6FGYG+yReqa9ARxlDlCJ/KyUyqtnO8zM/iqabqc0fqoopLEgxvLHcygL7cbS7ZchCiFHKMIRinCEIhyhCEcowhGKOJIi2NETLdzjEofxnfVAlOuE00MebydC6BMUMQmw4nQoJDPBDigJTedfwidK+veahYbKf7Aiev+dR6LpDxHrDw0rMeW+yDImEso6msqXP14XQg9XxCSFRM49zt6YX9b/dqePIIQe5iOukISn+Y2F8pPQ8oyzfxDvqQGLGPDaM+gnTkUWBI9pLsTII3SCHGdNXQjdr4hFK4kRUWMl4pc1CVF2c+EToepg5k+40z6E0IN8hFyNDJo/viNqEMkyIqdUD3LnnboQOoQiyKrKyRJILTK9opB5sJLz9q8iMn/zNXUhdLdFyKzcg53VMaUnrPRYYSCYbVNC5Y6frIgBniFrpoAUAokDeClaRr1MonWomcVR1rQLIVRR40KqAUNjBTJLuAc3kKHSleEj2sksi7KSWmEUo7KVj6D8VKcO60HW1IXQ/Z2uk3mLQkpJ8UlbW8/FCk+azj3JjLHodDXV17geQg8jM6rPVJBMaLejVqnffE1dCN2tCLmtNRTqD8xHXKbcfaedCKHH8RHJSoo6nERmJBNbh1ztJTLLZjLLZUx48a/a3zKKimnQQ+llOfWkvY4vf7wuhB6piAk98AU7p5BZOkmpzmMo6HUEH9GCwdKFnxTbJWV9je3t1/hhCD6iHaF01exU2+AXFKPaClX2cjOV46xpD0KoonoGcZLSEkh1GWt1D85oRmbZbO9Ttq7WhcX20iM6XQ0JyTy8MS2VqrIuqI5ZOMm+m+pIa/o4QqiiRoNSL7UHrnXF1vO62sAfPqINMxIQkpZPopvh7e8zSlD4CIsfuTce8yBr2okQclh1wX6VChyCsO+qQ0vj9ysChrJWGFOE9qiBqHETIbz0qPSE55jBR7QklLdWt9YVGkkyeuC6kUq3YQcf0abQtOqGCBiIcdfvrDnmN3m8jyCEPmN/xAV5xMc7gm84sCEiPyGtYN0aEdVng990CfJJXsaVeFr1Ww2yfDK+BG4rs3Rs3IMS2HaGo9GVwVm2IMTxn8kO8Z66EDKEIhyhCEcowhGKcIQiHF+niL+nEhb2pk9uxgAAAABJRU5ErkJggg==" alt="새해 소원 입력 QR 코드">휴대폰으로 소원 걸기</a>
     </section>
     <div class="lanternControls">
       <span class="dot"></span><span id="lanternCount" aria-live="polite">소원 0개</span>
@@ -143,7 +150,7 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
     '<path d="M11 43L22 47 33 43 29 49 15 49Z" fill="#a96829" stroke="#e4af63"/>'+
     '<path d="M22 49V57M19 57L18 64H26L25 57Z" fill="#d77b37" stroke="#f4c778"/></svg>';
   const valid=items=>Array.isArray(items)?items.filter(w=>w && typeof w.text==='string' && categories.includes(w.category)):[];
-  let wishes=[],page=0,shared=false,layoutKey='',paused=false,newYear=false,preview=false,flowKey='',batch=0;
+  let wishes=[],page=0,shared=false,layoutKey='',paused=false,newYear=false,flowKey='',batch=0;
   const storageKey='woosuk-wishes-v2';
   try{localStorage.removeItem('woosuk-wishes');wishes=valid(JSON.parse(localStorage.getItem(storageKey)||'[]'));}catch(_){}
   const pageSize=()=>innerWidth<=760?6:15;
@@ -197,7 +204,7 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
   $('lanternNext').onclick=()=>{page=Math.min(lastPage(),page+1);renderLanterns();};
   function renderFlow(){
     flow.replaceChildren();flowKey='';
-    flow.hidden=!(newYear || preview) || !wishes.length;
+    flow.hidden=!(newYear) || !wishes.length;
     $('flowControl').hidden=flow.hidden || reduced;
     if(flow.hidden)return;
     const list=shuffle(wishes);
@@ -215,17 +222,17 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
     paused=!paused;flow.classList.toggle('paused',paused);
     $('flowControl').textContent=paused?'소원 흐름 재생':'소원 흐름 멈추기';
   };
-  $('flowPreview').onclick=()=>{
-    if(!wishes.length){toast('먼저 소원을 하나 남겨 주세요.');return;}
-    preview=!preview;paused=false;$('flowControl').textContent='소원 흐름 멈추기';
-    $('flowPreview').textContent=preview?'미리보기 종료':'새해 흐름 미리보기';renderFlow();
-  };
+
+
+
+
+
   function refresh(){renderLanterns();renderFlow();}
   function clock(){
     const kst=new Date(Date.now()+9*3600000),year=kst.getUTCFullYear();
     const jan1=kst.getUTCMonth()===0 && kst.getUTCDate()===1;
     if(jan1!==newYear){newYear=jan1;renderFlow();}
-    $('flowPreview').hidden=jan1;
+
     if(jan1){
       $('timerLabel').textContent='새해 첫날';$('countdown').textContent='새해가 밝았어요';return;
     }
@@ -238,7 +245,7 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
   }
   setInterval(clock,1000);
   setInterval(()=>{
-    if((newYear || preview) && !paused && wishes.length>12){batch++;renderFlow();}
+    if((newYear) && !paused && wishes.length>12){batch++;renderFlow();}
   },35000);
   async function getShared(){
     const r=await fetch('/api/wishes',{cache:'no-store',signal:AbortSignal.timeout(5000)});
@@ -247,7 +254,7 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
     return valid(data.wishes);
   }
   const sharedReady=(async()=>{
-    if(!/^https?:$/.test(location.protocol))return;
+    if(location.hostname.endsWith(".github.io") || !/^https?:$/.test(location.protocol))return;
     try{
       wishes=await getShared();shared=true;page=lastPage();refresh();
       document.querySelector('.hint').textContent='소원은 함께 접속한 사람에게도 표시됩니다.';
@@ -265,6 +272,8 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
     try{wishes=valid(JSON.parse(e.newValue||'[]'));page=lastPage();refresh();}catch(_){}
   });
   ['writeTop','writeHero'].forEach(id=>$(id).onclick=()=>dialog.showModal());
+  if(location.hash==='#wish')dialog.showModal();
+
   $('closeDialog').onclick=()=>dialog.close();
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
   $('wishForm').onsubmit=async e=>{
@@ -288,7 +297,7 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
     }catch(_){toast('소원을 저장하지 못했어요. 다시 시도해 주세요.');}
     finally{submit.disabled=false;}
   };
-  // Weather data for the Samnye area. Manual modes preview the effects.
+
   let weather={kind:'none',day:true},mode='auto';
   const weatherNames={clear:['☀','맑음'],cloud:['☁','흐림'],rain:['☂','비'],snow:['❄','눈'],fog:['≋','안개'],none:['◌','날씨 연결 안 됨']};
   function kindFor(code){
@@ -309,16 +318,16 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
     if(reduced)requestAnimationFrame(drawWeather);
   }
   async function loadWeather(){
-    try{
-      const url='https://api.open-meteo.com/v1/forecast?latitude=35.84&longitude=127.07&current=temperature_2m,weather_code,is_day&timezone=Asia%2FSeoul';
+    try{ const lastKind=weather.kind,start=weather.start;
+      const url='https://api.open-meteo.com/v1/forecast?latitude=35.913&longitude=127.066&current=temperature_2m,weather_code,is_day&timezone=Asia%2FSeoul';
       const r=await fetch(url,{signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error('날씨 연결 실패');
       const {current}=await r.json();
       if(!current || !Number.isFinite(current.weather_code) || !Number.isFinite(current.temperature_2m))throw new Error('응답 오류');
-      weather={kind:kindFor(current.weather_code),day:!!current.is_day,temp:current.temperature_2m};
+      weather={kind:kindFor(current.weather_code),day:!!current.is_day,temp:current.temperature_2m}; weather.start=weather.kind===lastKind?start:performance.now();
     }catch(_){weather={kind:'none',day:true};}
     weatherDisplay();
   }
-  $('weatherMode').onchange=e=>{mode=e.target.value;weatherDisplay();};
+
   loadWeather();setInterval(loadWeather,15*60*1000);
   const canvas=$('weatherFx'),ctx=canvas.getContext('2d');
   const particles=Array.from({length:120},(_,i)=>{
@@ -327,6 +336,51 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
       s:fract(Math.sin(i*74.7+4)*19873.23)};
   });
   let lastFrame=0;
+  const pine=new Image(), cap=document.createElement('canvas');
+  cap.width=1672;cap.height=941;
+  pine.onload=()=>{
+    const c=cap.getContext('2d');
+    c.drawImage(pine,0,0);
+    const pixels=c.getImageData(0,0,1672,941).data;
+    c.clearRect(0,0,1672,941);
+    c.beginPath();
+    for(const [x,y] of [[118,188],[141,117],[183,117],[177,71],[214,79],[225,49],[275,63],[352,7],[375,43],[430,21],[421,70],[489,53],[470,106],[533,87],[519,131],[555,158],[472,197],[390,183],[340,160],[238,204]])c.lineTo(x*2.787,y*2.767);
+    c.closePath();c.clip();
+    function green(i){return pixels[i+1]>pixels[i]*.96 && pixels[i+1]>pixels[i+2]*1.19 && pixels[i+1]>47}
+    for(let y=25;y<555;y+=2)for(let x=330;x<1540;x+=2){
+      const i=4*(1672*y+x);
+      if(!green(i)||green(i-26752)||Math.random()>.48)continue;
+      c.fillStyle='rgba(244,251,255,.68)';
+      c.beginPath();c.ellipse(x,y-2,3+Math.random()*6,1+Math.random()*3,0,0,7);c.fill();
+    }
+    if(reduced)requestAnimationFrame(drawWeather);
+  };
+  pine.src=getComputedStyle(document.querySelector('.landscape')).backgroundImage.slice(5,-2);
+  function surface(kind,w,h,sec){
+    const s=Math.max(w/1672,h/941), ox=(w-1672*s)*(w<=760?.4:.5), oy=(h-941*s)/2;
+    ctx.save();ctx.translate(ox,oy);ctx.scale(s,s);
+    const age=reduced?60:(performance.now()-weather.start)/1000;
+    if(kind==='snow'){
+      ctx.globalAlpha=Math.min(.97,.22+age/55);ctx.drawImage(cap,0,0);
+    }else{
+      ctx.beginPath();ctx.rect(0,660,1672,281);ctx.moveTo(1586,765);ctx.ellipse(880,765,706,116,0,0,Math.PI*2);ctx.clip('evenodd');
+      ctx.globalAlpha=Math.min(1,.38+age/14);
+      const g=ctx.createLinearGradient(0,660,0,941);
+      g.addColorStop(0,'#112b4290');g.addColorStop(.62,'#94bed673');g.addColorStop(1,'#102d48bc');
+      ctx.fillStyle=g;ctx.fillRect(0,660,1672,281);
+      ctx.save();ctx.translate(0,1280);ctx.scale(1,-.83);ctx.globalAlpha*=.23;
+      if(pine.naturalWidth)ctx.drawImage(pine,0,0);ctx.restore();
+      for(const p of particles){
+        const x=p.x*1672,y=662+p.y*279,u=(sec*(1+p.s)+p.y*39)%1;
+        ctx.fillStyle='rgba(222,240,255,'+(.06+p.s*.15)+')';
+        ctx.beginPath();ctx.ellipse(x,y,6+p.s*52,1.4,0,0,7);ctx.fill();
+        ctx.strokeStyle='rgba(233,248,255,'+(.78*(1-u))+')';ctx.lineWidth=1.6;
+        ctx.beginPath();ctx.ellipse(x,y,1+u*19,.6+u*4,0,0,7);ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
   function drawWeather(t){
     if(t-lastFrame<32){requestAnimationFrame(drawWeather);return;}
     lastFrame=t;
@@ -336,11 +390,12 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
     }
     ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
     const kind=mode==='auto'?weather.kind:mode,sec=reduced?0:t/1000;
-    if(kind==='rain' || kind==='snow'){
+    if(kind==='rain' || kind==='snow'){surface(kind,w,h,sec);
       particles.forEach(p=>{
         const speed=kind==='rain'?.45+p.s*.5:.035+p.s*.065;
         const y=((p.y+sec*speed)%1)*h;
-        const x=((p.x+sec*(kind==='rain'?-.08:Math.sin(sec*.5+p.y*8)*.012))%1+1)%1*w;
+        const drift=kind==='rain'?-.28*speed*sec*h:32*Math.sin(sec*.78+p.y*27)+15*Math.sin(sec*.31+p.x*17);
+        const x=((p.x*w+drift)%w+w)%w;
         if(kind==='rain'){
           ctx.strokeStyle='rgba(205,229,246,'+(.28+p.s*.36)+')';ctx.lineWidth=.7+p.s;
           ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-5-p.s*4,y+12+p.s*13);ctx.stroke();
@@ -366,7 +421,7 @@ dialog textarea{height:100px;resize:vertical}dialog .primary{width:100%;margin-t
     if(!reduced)requestAnimationFrame(drawWeather);
   }
   addEventListener('resize',()=>{layoutKey='';positionLanterns();if(reduced)requestAnimationFrame(drawWeather);});
-  if(reduced)$('weatherMode').addEventListener('change',()=>requestAnimationFrame(drawWeather));
+
   clock();refresh();weatherDisplay();requestAnimationFrame(drawWeather);
 })();
 
